@@ -45,13 +45,47 @@ class Solution {
     }
     public boolean isCyclic(int V, ArrayList<ArrayList<Integer>> adj) {
         // code here
+        // using kah's algo ..get topo sort and then after this if some unvisited nodes remain cyclic it is
+        int[] incoming = new int[V];
+        // filling incoming
+        for(int i=0;i<V;i++){
+            for(Integer nbr : adj.get(i)){
+                incoming[nbr]++;
+            }
+        }
+        
+        int[] order = new int[V];
+        int idx = 0;
+        int count=0;
+        Queue<Integer> q = new LinkedList<>();
+        
+        for(int i=0;i<V;i++){
+            if(incoming[i]==0){
+                q.add(i);
+                
+            }
+        }
+        
+        while(q.size()>0){
+            int front = q.remove();
+            order[idx++] = front;
+            count++;
+            for(Integer nbr : adj.get(front)){
+                incoming[nbr]--;
+                if(incoming[nbr]==0) q.add(nbr);
+            }
+        }
+        
+        if(count==V) return false;
+        return true;
+        
         // we will use graph coloring approach wher -1 is unvisited,0 is visited in same path and 1 means visited in different path,
         //same path means cyclix
-        int[] vis = new int[V];
-        Arrays.fill(vis,-1);
-        for(int i=0;i<V;i++){
-            if(DFS(i,adj,vis)==true) return true;
-        }
-        return false;
+        // int[] vis = new int[V];
+        // Arrays.fill(vis,-1);
+        // for(int i=0;i<V;i++){
+        //     if(DFS(i,adj,vis)==true) return true;
+        // }
+        // return false;
     }
 }
