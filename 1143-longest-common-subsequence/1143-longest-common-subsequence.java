@@ -16,6 +16,21 @@ class Solution {
         }
         
     }
+    
+    // tabulation 
+    public int tab(String s1, String s2,int n,int m,int[][] dp){
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=m;j++){
+                if(s1.charAt(i-1)==s2.charAt(j-1)){
+                    // diagonal+1
+                    dp[i][j]=dp[i-1][j-1]+1;
+                }else{
+                    dp[i][j] = Math.max(dp[i-1][j],dp[i][j-1]);
+                }
+            }
+        }
+        return dp[n][m];
+}
     public int longestCommonSubsequence(String s1, String s2) {
         // we will take last index of both the strings --> if boh are equal we will go (n-1) idx and add 1 to solution
         // recursively check for the left out string if last indices aren't equal it will go both ways
@@ -28,7 +43,8 @@ class Solution {
                 dp[i][j] = -1;
             }
         }
-        int ans =  lcs(s1,s2,n,m,dp);
+        //int ans =  lcs(s1,s2,n,m,dp);
+        int ans = tab(s1,s2,n,m,dp);
         return ans;
     }
 }
